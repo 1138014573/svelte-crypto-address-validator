@@ -1,0 +1,38 @@
+{
+  "name": "svelte-crypto-address-validator",
+  "version": "1.0.0",
+  "description": "Lightweight MIT Svelte action & validator wrapping multichain-memo-address-validator for real-time crypto address and destination memo checks.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "crypto",
+    "address-validator",
+    "web3",
+    "checksum",
+    "memo"
+  ],
+  "homepage": "https://allswap.io/tools/address-validator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1138014573/svelte-crypto-address-validator.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/index.test.js"
+  },
+  "dependencies": {
+    "multichain-memo-address-validator": "^1.0.0"
+  },
+  "peerDependencies": {
+    "svelte": "^4.0.0 || ^5.0.0"
+  }
+}
