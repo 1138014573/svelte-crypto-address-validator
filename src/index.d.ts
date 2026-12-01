@@ -1,10 +1,13 @@
 export const MEMO_SENSITIVE_FAMILIES: Set<string>;
 export function resolveAddressFamily(chain: string): string | null;
-export function validateCryptoAddress(address: string, chain?: string): Promise<Record<string, unknown>>;
+export function validateCryptoAddress(
+  chain: string,
+  address: string
+): Promise<{ valid: boolean; [key: string]: unknown }>;
 export function cryptoAddressValidator(
   node: HTMLInputElement,
-  params?: { chain?: string }
+  params: { chain: string }
 ): {
-  update: (nextParams?: { chain?: string }) => void;
+  update: (nextParams: { chain: string }) => void;
   destroy: () => void;
 };
