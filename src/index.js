@@ -1,28 +1,40 @@
-import { validateAddress } from 'multichain-memo-address-validator';
+import {
+  inspectAddress,
+  isValidAddress,
+  MEMO_SENSITIVE_FAMILIES,
+  resolveAddressFamily
+} from 'multichain-memo-address-validator';
+
+export { MEMO_SENSITIVE_FAMILIES, resolveAddressFamily };
 
 /**
- * Validate a cryptocurrency address and optional destination memo/tag.
- * @param {string} chain
+ * Validate and inspect a cryptocurrency address (async).
  * @param {string} address
- * @param {string} [memo]
+ * @param {string} [chain]
  */
-export function validateCryptoAddress(chain, address, memo = '') {
-  return validateAddress(chain, address, memo);
+export async function validateCryptoAddress(address, chain) {
+  return inspectAddress(address, chain);
 }
 
 /**
  * Svelte `use:cryptoAddressValidator` action for real-time input validation.
  * Dispatches a CustomEvent `validation` on input changes.
  * @param {HTMLInputElement} node
- * @param {{ chain: string, memo?: string }} params
+ * @param {{ chain?: string }} [params]
  */
-export function cryptoAddressValidator(node, params) {
-  let current = params || { chain: 'ethereum', memo: '' };
+export function cryptoAddressValidator(node, params = {}) {
+  let current = params || {};
 
-  function runValidation() {
-    const result = validateAddress(current.chain, node.value, current.memo || '');
-    node.setAttribute('aria-invalid', result.valid ? 'false' : 'true');
-    node.dispatchEvent(new CustomEvent('validation', { detail: result }));
+  async function runValidation() {
+    const value = node.value.trim();
+    if (!value) {
+      node.removeAttribute('aria-invalid');
+      return;
+    }
+    const valid = await isValidAddress(value, current.chain);
+    const details = await inspectAddress(value, current.chain);
+    node.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    node.dispatchEvent(new CustomEvent('validation', { detail: { valid, ...details } }));
   }
 
   node.addEventListener('input', runValidation);
@@ -30,7 +42,7 @@ export function cryptoAddressValidator(node, params) {
 
   return {
     update(nextParams) {
-      current = nextParams || current;
+      current = nextParams || {};
       runValidation();
     },
     destroy() {

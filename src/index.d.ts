@@ -1,17 +1,10 @@
-export interface ValidationResult {
-  valid: boolean;
-  chain?: string;
-  memoRequired?: boolean;
-  memoWarning?: boolean;
-  message?: string;
-}
-
-export function validateCryptoAddress(chain: string, address: string, memo?: string): ValidationResult;
-
+export const MEMO_SENSITIVE_FAMILIES: Set<string>;
+export function resolveAddressFamily(chain: string): string | null;
+export function validateCryptoAddress(address: string, chain?: string): Promise<Record<string, unknown>>;
 export function cryptoAddressValidator(
   node: HTMLInputElement,
-  params: { chain: string; memo?: string }
+  params?: { chain?: string }
 ): {
-  update: (nextParams: { chain: string; memo?: string }) => void;
+  update: (nextParams?: { chain?: string }) => void;
   destroy: () => void;
 };
